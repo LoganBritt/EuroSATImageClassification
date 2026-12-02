@@ -1,6 +1,10 @@
-# task15_eurosat
+# EuroSAT Land Feature Recognition Algorithm
+This repository contains code for training, evaluating, and making predictions with a multiclass classification model of a Convolutional Neural Network (CNN) used for identifying land features in satellite images.<br>
+This file is originally designed as a project submission for DATA471 at WWU. Many section are copied from other README files or assignment description pdf files. 
 
-EuroSAT (Sentinel-2 RGB, 64x64): predict the land-use class of each image patch.
+Inputted data is separated into two parts: Image data in a (.X) file format and target label data in a (.CT) file format.<br>
+The image data file contains rows, each representing one image's data. The images are designed as 64x64 images, and each row has the red, green, and blue values for each pixel, for every pixel of the image.<br>
+The provided README contains the following description for clarification on training, development, and classification file data:<br>
 
 Stratified random 70/20/10 split (seed 471).
 
@@ -29,4 +33,22 @@ pixel order with the three channels of each pixel together, i.e. index
 `(row * 64 + col) * 3 + channel` (channel 0 = R, 1 = G, 2 = B). In numpy:
 `X.reshape(-1, 64, 64, 3)`.
 
-This package holds the train and dev splits. Test inputs are released separately; see the course schedule.
+All data files are designed to be in the folder Data. When a model is generated, it is saved in the Models file.<br>
+
+# Usage
+In the terminal, the command format is:<br>
+    python EuroSAT.py [-h/--h] (train, predict, evaluate) --(associated arguments)
+
+For help on usage, use either -h or --h tag
+
+There are three modes of operation: train, predict, and evaluate<br>
+<ins> train command </ins>
+Format: python EuroSAT.py train --trainX "path\to\train.X" --trainY "path\to\train.CT" --devX "path\to\dev.X" --devY "path\to\dev.CT" --model "path\to\model.pth" --epochs epochAmt --batch-size batch_size --learning-rate learning_rate <br>
+
+This mode requires the training image file, training label file, dev image file, and dev label file. Other arguments have defaults:
+  
+
+<ins> predict command </ins>
+
+
+<ins> evaluate command </ins>
