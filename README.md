@@ -73,7 +73,11 @@ This directory contains several python files for preforming argument parsing, mo
     This is a helper file for argument parsing. It contains functions for each operation to validate whether the argument values are valid ones for the model.
 
 <ins>Training:</ins><br>
-    This file preforms training on a given model file using the parameters, input files, and dev files as specified in the arguments. It trains using a multiclassed classification method as a Convolution Neural Network. 
+    This file preforms training on a given model file using the parameters, input files, and dev files as specified in the arguments. 
+    It trains using a multiclassed classification method as a Convolution Neural Network. This CNN is defined using architecture from NetworkBuilder
+
+<ins>NetworkBuilder</ins><br>
+    This file defines an architecture for a CNN object to be used in training.
 
 <ins>Prediction:</ins><br>
     This file preforms predictions using a given model and provided test inputs.
