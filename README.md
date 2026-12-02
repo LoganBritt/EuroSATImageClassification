@@ -44,7 +44,7 @@ For help on usage, use either -h or --h tag
 There are three modes of operation: train, predict, and evaluate
 
 <ins> "train" command: </ins><br>
-Format: python EuroSAT.py train --trainX "path\to\train.X" --trainY "path\to\train.CT" --devX "path\to\dev.X" --devY "path\to\dev.CT" --model "path\to\model.pth" --epochs epochAmt --batch-size batch_size --learning-rate learning_rate <br>
+Format: `python EuroSAT.py train --trainX "path\to\train.X" --trainY "path\to\train.CT" --devX "path\to\dev.X" --devY "path\to\dev.CT" --model "path\to\model.pth" --epochs epochAmt --batch-size batch_size --learning-rate learning_rate` <br>
 
 This mode requires a valid training image file, training label file, dev image file, and dev label file. Other arguments have defaults: <br>
   --epochs: 20 <br>
@@ -52,13 +52,13 @@ This mode requires a valid training image file, training label file, dev image f
   --learning_rate: 0.001
 
 <ins> "predict" command: </ins><br>
-Format: python EuroSAT.py predict --input "path\to\test.X" --model "path\to\model.pth" --output "path\to\predictions.CT" --classes "path\to\classes.txt"
+Format: `python EuroSAT.py predict --input "path\to\test.X" --model "path\to\model.pth" --output "path\to\predictions.CT" --classes "path\to\classes.txt"`
 
 This mode requires a valid testing input file, and trained model file. Other arguments have defaults: <br>
   --output: "Data/predictions.CT" (Will be created if does not exist) <br>
   --classes: "Data/classes.txt" (Will not be created, do not remove from Data folder)
 
 <ins> "evaluate" command: </ins><br>
-Format: python EuroSAT.py evaluate --input "path\to\dev.X" --output "path\to\dev.CT" --model "path\to\model.pth"
+Format: `python EuroSAT.py evaluate --input "path\to\dev.X" --output "path\to\dev.CT" --model "path\to\model.pth"`
 
 This mode requires a valid image input file, classification output file, and trained model. There are no defaults.
