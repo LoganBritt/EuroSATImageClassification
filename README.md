@@ -66,17 +66,17 @@ This mode requires a valid image input file, classification output file, and tra
 # Files
 This directory contains several python files for preforming argument parsing, model training, output predictions, and model evaluation.
 
-<ins>EuroSAT:</ins>
+<ins>EuroSAT:</ins><br>
     This is the entry file that handles most of the argument parsing. It is the file called from the terminal.
 
-<ins>Validation</ins>
+<ins>Validation:</ins><br>
     This is a helper file for argument parsing. It contains functions for each operation to validate whether the argument values are valid ones for the model.
 
-<ins>Training</ins>
+<ins>Training:</ins><br>
     This file preforms training on a given model file using the parameters, input files, and dev files as specified in the arguments. It trains using a multiclassed classification method as a Convolution Neural Network. 
 
-<ins>Prediction</ins>
+<ins>Prediction:</ins><br>
     This file preforms predictions using a given model and provided test inputs.
 
-<ins>Evaluation</ins>
+<ins>Evaluation:</ins><br>
     This file preforms an evaluation of a model that is given to it using a dev set.
