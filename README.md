@@ -44,7 +44,7 @@ For help on usage, use either -h or --h tag
 There are three modes of operation: train, predict, and evaluate
 
 <ins> "train" command: </ins><br>
-Format: `python EuroSAT.py train --trainX "path\to\train.X" --trainY "path\to\train.CT" --devX "path\to\dev.X" --devY "path\to\dev.CT" --model "path\to\model.pth" --epochs epochAmt --batch-size batch_size --learning-rate learning_rate` <br>
+Format: `python EuroSAT.py train --train-x "path\to\train.X" --train-y "path\to\train.CT" --dev-x "path\to\dev.X" --dev-y "path\to\dev.CT" --model "path\to\model.pth" --epochs epochAmt --batch-size batch_size --learning-rate learning_rate` <br>
 
 This mode requires a valid training image file, training label file, dev image file, and dev label file. Other arguments have defaults: <br>
   --epochs: 20 <br>
