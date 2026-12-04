@@ -67,7 +67,7 @@ def ManageArgs():
     )
 
     train_parser.add_argument(
-        "--output",
+        "--model",
         default="Models/model.pth",
         help="Path to the model file; Default: Models/model.pth"
     )
@@ -163,7 +163,7 @@ def ManageArgs():
             trainCT=args.train_y,
             devX=args.dev_x,
             devCT=args.dev_y,
-            model=args.output,
+            model=args.model,
             epochs=args.epochs,
             batch_size=args.batch_size,
             learning_rate=args.learning_rate

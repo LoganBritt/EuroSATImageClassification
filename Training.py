@@ -10,8 +10,15 @@ from sklearn.metrics import accuracy_score, f1_score
 from NetworkBuilder import EuroSATNetwork
 from Validation import ValidateTrain
 
+from torchvision import transforms
+trainTransforms = transforms.Compose([
+    transforms.RandomHorizontalFlip(),
+    transforms.RandomVerticalFlip(),
+    transforms.RandomRotation((0, 360))
+])
+
 #--------------------------------------------------------------------------------------------------------#
-#  Latest Modification: Logan Britt, December 1st 2026                                                   #
+#  Latest Modification: Logan Britt, December 3rd 2026                                                   #
 #  This file handles the training and development for the EuroSAT CNN model                              #
 #  It loads and prepares image and label data in preparation for processing them with PyTorch            #
 #  This file implements CNN training, including forward propagation, loss calculation, and weight        #
@@ -186,9 +193,10 @@ def Train(trainX, trainCT, devX, devCT, model, epochs, batch_size, learning_rate
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(network.parameters(), lr=learning_rate)
 
-    # Manage our data loading behavior
+    # Manage our data loading behavior and preform augmentation
     images, labels = LoadData(trainX, trainCT)
     devImages, devLabels = LoadData(devX, devCT)
+    images = torch.stack([trainTransforms(image) for image in images])
     trainLoader = CreateDataLoader(images, labels, batch_size=batch_size, shuffle=True)
     devLoader = CreateDataLoader(devImages, devLabels, batch_size=batch_size, shuffle=False)
     print("Data Loaded")
@@ -196,25 +204,32 @@ def Train(trainX, trainCT, devX, devCT, model, epochs, batch_size, learning_rate
     ##  This section preforms the actual training loop  ##
 
     print("Training Model...")
-    # Run the training process for the specified number of epochs
+    os.makedirs(os.path.dirname(model) or ".", exist_ok=True)
+    bestAccuracy = 0.0
+
+    # Run the training process for the specified number of epochs and save it if it's better than the last epoch
     for epoch in range(epochs):
-        showEpochInfo = True
-        # Train the network using the training dataset
+
+        # Train the network
         train_loss, train_accuracy = TrainEpoch(network, trainLoader, criterion, optimizer, device)
 
-        # Evaluate the network using the development dataset
+        # Evaluate the network
         dev_loss, dev_accuracy = EvaluateEpoch(network, devLoader, criterion, device)
 
-        if showEpochInfo:
-            # Display the results of this epoch
-            print(f"\nEpoch [{epoch + 1}/{epochs}]")
-            print(f"Training Loss: {train_loss:.4f}")
-            print(f"Training Accuracy: {train_accuracy:.4f}")
-            print(f"Development Loss: {dev_loss:.4f}")
-            print(f"Development Accuracy: {dev_accuracy:.4f}")
+        # Display epoch results
+        print(f"\nEpoch [{epoch + 1}/{epochs}]")
+        print(f"Training Loss: {train_loss:.4f}")
+        print(f"Training Accuracy: {train_accuracy:.4f}")
+        print(f"Development Loss: {dev_loss:.4f}")
+        print(f"Development Accuracy: {dev_accuracy:.4f}")
 
-    # Create and/or save to the model file
-    os.makedirs(os.path.dirname(model) or ".", exist_ok=True)
-    torch.save(network.state_dict(), model)
+        # Save the model if its development accuracy improves
+        if dev_accuracy > bestAccuracy:
+
+            bestAccuracy = dev_accuracy
+
+            torch.save(network.state_dict(), model)
+
+            print("New best model saved!")
 
     print("Model Trained and saved to: ", model)
