@@ -59,7 +59,7 @@ This mode requires a valid testing input file, and trained model file. Other arg
   --classes: "Data/classes.txt" (Will not be created, do not remove from Data folder)
 
 <ins> "evaluate" command: </ins><br>
-Format: `python EuroSAT.py evaluate --input "path\to\dev.X" --output "path\to\dev.CT" --model "path\to\model.pth"`
+Format: `python EuroSAT.py evaluate --input "path\to\dev.X" --labels "path\to\dev.CT" --model "path\to\model.pth"`
 
 This mode requires a valid image input file, classification output file, and trained model. There are no defaults.
 
